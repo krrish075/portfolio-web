@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://krrish-builds.netlify.app/sitemap.xml
