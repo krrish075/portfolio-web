@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Krrish',
-  initial: 'K.',
+  initial: 'Krrish Gatade',
   role: 'Computer Engineering Student',
   focus: 'Cybersecurity · Ethical Hacking',
   email: 'krrishgatade075@gmail.com',
