@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { motion, useScroll, useSpring } from 'framer-motion'
 import {
   ArrowDown, ArrowRight, ArrowUpRight, AtSign, Check, Code2,
   Github, Linkedin, Network, ShieldCheck, Terminal, Copy, Sparkles,
@@ -11,15 +10,27 @@ import { profile, projects, skillGroups } from './data'
 
 function Orb() {
   return (
-    <div className="orb-stage" aria-label="Abstract blue security-inspired 3D visual">
-      <div className="orb-halo" />
-      <div className="orb">
-        <div className="orb-shine" />
+    <div className="profile-visual">
+      <div className="profile-glow" />
+
+      <div className="profile-frame">
+        <img
+          src="/profile.jpg"
+          alt="Your profile"
+          onError={(e) => {
+            e.currentTarget.style.display = 'none'
+          }}
+        />
+        <div className="photo-placeholder">
+          <span>＋</span>
+          Your Photo Here
+        </div>
       </div>
-      <div className="float-label float-label-top"><Sparkles size={14} /> Secure by design</div>
-      <div className="float-label float-label-bottom"><Terminal size={14} /> Think. Test. Learn.</div>
-      <div className="orbit orbit-one" />
-      <div className="orbit orbit-two" />
+
+      <div className="profile-orbit" />
+      <div className="profile-shield">
+        <ShieldCheck size={38} />
+      </div>
     </div>
   )
 }
@@ -27,24 +38,21 @@ function Orb() {
 function App() {
   const [activeSkill, setActiveSkill] = useState('security')
   const [copied, setCopied] = useState(false)
-  const [activeSection, setActiveSection] = useState('home')
-  const { scrollYProgress } = useScroll()
-  const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 25, restDelta: 0.001 })
   const selectedSkills = skillGroups.find(group => group.id === activeSkill) || skillGroups[0]
 
   useEffect(() => {
-    const ids = ['home', 'about', 'work', 'skills', 'contact']
-    const observer = new IntersectionObserver(
-      entries => entries.forEach(entry => {
-        if (entry.isIntersecting) setActiveSection(entry.target.id)
-      }),
-      { rootMargin: '-25% 0px -65% 0px' },
-    )
-    ids.forEach(id => {
-      const element = document.getElementById(id)
-      if (element) observer.observe(element)
-    })
-    return () => observer.disconnect()
+    const progress = document.querySelector('.scroll-progress')
+    const updateProgress = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight
+      progress?.style.setProperty('--scroll-progress', scrollable > 0 ? `${window.scrollY / scrollable}` : '0')
+    }
+    updateProgress()
+    window.addEventListener('scroll', updateProgress, { passive: true })
+    window.addEventListener('resize', updateProgress)
+    return () => {
+      window.removeEventListener('scroll', updateProgress)
+      window.removeEventListener('resize', updateProgress)
+    }
   }, [])
 
   const copyEmail = async () => {
@@ -61,17 +69,12 @@ function App() {
 
   return (
     <div className="site-shell">
-      <motion.div className="scroll-progress" style={{ scaleX }} />
+      <div className="scroll-progress" />
       <Navbar />
       <main>
         <section id="home" className="hero section-anchor">
           <div className="container">
-            <motion.div
-              className="hero-content"
-              initial={{ opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: 'easeOut' }}
-            >
+            <div className="hero-content">
               <div className="eyebrow"><span className="status-dot" /> {profile.role.toUpperCase()} <span className="eyebrow-separator">·</span> {profile.focus.toUpperCase()}</div>
               <div className="hero-grid">
                 <div className="hero-copy">
@@ -95,13 +98,13 @@ function App() {
                 </div>
                 <a href="#about" className="scroll-cue">Scroll to explore <ArrowDown size={14} /></a>
               </div>
-            </motion.div>
+            </div>
           </div>
         </section>
 
         <section id="about" className="about-section section-anchor">
           <div className="container">
-            <motion.div className="about-layout" initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.6 }}>
+            <div className="about-layout">
               <div>
                 <SectionHeading number="01" eyebrow="The person behind the terminal" title={<>Not just learning technology.<br /><span className="gradient-text">Understanding it.</span></>} />
                 <p className="body-copy">I'm a third-year Computer Engineering student interested in how digital systems work, how they fail, and how they can be made more secure. My journey is driven by practical experimentation, continuous learning and curiosity.</p>
@@ -119,7 +122,7 @@ function App() {
                   </div>
                 ))}
               </div>
-            </motion.div>
+            </div>
           </div>
         </section>
 
@@ -144,12 +147,12 @@ function App() {
                   </button>
                 ))}
               </div>
-              <motion.div className="skill-panel" key={activeSkill} initial={{ opacity: 0, y: 9 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
+              <div className="skill-panel" key={activeSkill}>
                 <div className="card-kicker">CURRENT FOCUS</div>
                 <h3>{selectedSkills.heading}</h3>
                 <div className="skill-pills">{selectedSkills.skills.map(skill => <span key={skill}>{skill}</span>)}</div>
                 <p>{selectedSkills.note}</p>
-              </motion.div>
+              </div>
             </div>
             <div className="skills-callout"><ShieldCheck size={20} /><span>Security skills are developed through legal, authorized labs and controlled practice environments.</span></div>
           </div>
@@ -178,7 +181,7 @@ function App() {
 
         <section id="contact" className="contact-section section-anchor">
           <div className="container">
-            <motion.div className="contact-card" initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
+            <div className="contact-card">
               <div className="contact-decoration"><AtSign size={100} strokeWidth={0.5} /></div>
               <div className="eyebrow contact-eyebrow">05 / LET'S CONNECT</div>
               <h2>Good things start<br />with a conversation.</h2>
@@ -189,7 +192,7 @@ function App() {
                 {!isPlaceholder(profile.linkedin) && <a className="button contact-social" href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn <ArrowUpRight size={14} /></a>}
               </div>
               {(isPlaceholder(profile.github) || isPlaceholder(profile.linkedin)) && <small className="contact-hint">Add your GitHub and LinkedIn links in src/data.js to show those buttons.</small>}
-            </motion.div>
+            </div>
           </div>
         </section>
       </main>

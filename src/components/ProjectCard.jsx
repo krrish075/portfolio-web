@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowUpRight, BriefcaseBusiness, Network, ShieldCheck, ChevronDown } from 'lucide-react'
 
 const icons = {
@@ -13,13 +12,8 @@ export default function ProjectCard({ project, index }) {
   const Icon = icons[project.icon] || ShieldCheck
 
   return (
-    <motion.article
-      layout
+    <article
       className={`project-card ${project.featured ? 'project-featured' : ''}`}
-      initial={{ opacity: 0, y: 22 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.55, delay: index * 0.08 }}
     >
       <div className="project-topline">
         <span className="project-number">{project.number} / {project.category}</span>
@@ -35,20 +29,12 @@ export default function ProjectCard({ project, index }) {
         {expanded ? 'Close details' : 'Explore project'}
         <ChevronDown size={15} className={expanded ? 'rotate-icon' : ''} />
       </button>
-      <AnimatePresence>
-        {expanded && (
-          <motion.div
-            className="project-details"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25 }}
-          >
+      {expanded && (
+          <div className="project-details">
             <p>{project.details}</p>
             <span className="project-status">{project.status}</span>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.article>
+          </div>
+      )}
+    </article>
   )
 }
