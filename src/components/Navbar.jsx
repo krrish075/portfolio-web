@@ -1,30 +1,32 @@
 import { useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { Link, useLocation } from 'react-router-dom'
 import { profile } from '../data'
 
 const links = [
   ['About', '#about'],
-  ['Work', '#work'],
+  ['Work', '/work'],
   ['Skills', '#skills'],
   ['Contact', '#contact'],
 ]
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+  const { pathname } = useLocation()
 
   return (
     <header className="navbar">
       <div className="container nav-inner">
-        <a href="#home" className="brand" aria-label="Back to home">
+        <Link to="/#home" className="brand" aria-label="Back to home">
           {profile.initial}<span>.</span>
-        </a>
+        </Link>
         <nav className={`nav-links ${open ? 'nav-open' : ''}`} aria-label="Main navigation">
           {links.map(([label, href]) => (
-            <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>
+            <Link key={href} to={href.startsWith('/') ? href : pathname === '/' ? href : `/${href}`} onClick={() => setOpen(false)}>{label}</Link>
           ))}
-          <a className="nav-cta" href="#contact" onClick={() => setOpen(false)}>
+          <Link className="nav-cta" to={pathname === '/' ? '#contact' : '/#contact'} onClick={() => setOpen(false)}>
             Let's talk <ArrowUpRight size={14} />
-          </a>
+          </Link>
         </nav>
         <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label="Toggle navigation">
           {open ? <X size={21} /> : <Menu size={21} />}

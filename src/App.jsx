@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, AtSign, Check, Code2,
-  Github, Linkedin, Network, ShieldCheck, Terminal, Copy, Sparkles,
+  ArrowDown, ArrowRight, ArrowUpRight, AtSign, Check,
+  Github, Linkedin, ShieldCheck, Terminal, Copy,
 } from 'lucide-react'
 import Navbar from './components/Navbar'
 import SectionHeading from './components/SectionHeading'
@@ -74,7 +76,7 @@ function App() {
       <main>
         <section id="home" className="hero section-anchor">
           <div className="container">
-            <div className="hero-content">
+            <motion.div className="hero-content" initial={{ opacity: 0, y: 25 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: 'easeOut' }}>
               <div className="eyebrow"><span className="status-dot" /> {profile.role.toUpperCase()} <span className="eyebrow-separator">·</span> {profile.focus.toUpperCase()}</div>
               <div className="hero-grid">
                 <div className="hero-copy">
@@ -98,13 +100,13 @@ function App() {
                 </div>
                 <a href="#about" className="scroll-cue">Scroll to explore <ArrowDown size={14} /></a>
               </div>
-            </div>
+            </motion.div>
           </div>
         </section>
 
         <section id="about" className="about-section section-anchor">
           <div className="container">
-            <div className="about-layout">
+            <motion.div className="about-layout" initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.6 }}>
               <div>
                 <SectionHeading number="01" eyebrow="The person behind the terminal" title={<>Not just learning technology.<br /><span className="gradient-text">Understanding it.</span></>} />
                 <p className="body-copy">I'm a third-year Computer Engineering student interested in how digital systems work, how they fail, and how they can be made more secure. My journey is driven by practical experimentation, continuous learning and curiosity.</p>
@@ -122,7 +124,7 @@ function App() {
                   </div>
                 ))}
               </div>
-            </div>
+            </motion.div>
           </div>
         </section>
 
@@ -130,9 +132,10 @@ function App() {
           <div className="container">
             <SectionHeading number="02" eyebrow="Selected work" title="Things I've explored." description="Academic projects and hands-on cybersecurity learning. Select a project to discover more." />
             <div className="project-grid">
-              {projects.map((project, index) => <ProjectCard key={project.number} project={project} index={index} />)}
+              {projects.filter(project => project.featured).slice(0, 3).map((project, index) => <ProjectCard key={project.number} project={project} index={index} />)}
             </div>
             <p className="work-footnote">A selection of academic work and practice labs. More projects will be added as I build and document them.</p>
+            <Link className="button button-primary view-all-button" to="/work">View All Projects <ArrowRight size={15} /></Link>
           </div>
         </section>
 
@@ -147,12 +150,12 @@ function App() {
                   </button>
                 ))}
               </div>
-              <div className="skill-panel" key={activeSkill}>
+              <motion.div className="skill-panel" key={activeSkill} initial={{ opacity: 0, y: 9 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
                 <div className="card-kicker">CURRENT FOCUS</div>
                 <h3>{selectedSkills.heading}</h3>
                 <div className="skill-pills">{selectedSkills.skills.map(skill => <span key={skill}>{skill}</span>)}</div>
                 <p>{selectedSkills.note}</p>
-              </div>
+              </motion.div>
             </div>
             <div className="skills-callout"><ShieldCheck size={20} /><span>Security skills are developed through legal, authorized labs and controlled practice environments.</span></div>
           </div>
@@ -181,7 +184,7 @@ function App() {
 
         <section id="contact" className="contact-section section-anchor">
           <div className="container">
-            <div className="contact-card">
+            <motion.div className="contact-card" initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
               <div className="contact-decoration"><AtSign size={100} strokeWidth={0.5} /></div>
               <div className="eyebrow contact-eyebrow">05 / LET'S CONNECT</div>
               <h2>Good things start<br />with a conversation.</h2>
@@ -192,7 +195,7 @@ function App() {
                 {!isPlaceholder(profile.linkedin) && <a className="button contact-social" href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn <ArrowUpRight size={14} /></a>}
               </div>
               {(isPlaceholder(profile.github) || isPlaceholder(profile.linkedin)) && <small className="contact-hint">Add your GitHub and LinkedIn links in src/data.js to show those buttons.</small>}
-            </div>
+            </motion.div>
           </div>
         </section>
       </main>
